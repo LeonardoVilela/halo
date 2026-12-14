@@ -3,15 +3,16 @@ track: ft-inkling
 partner_tracks:
 - modal
 title: Inkling Mini Chat arm B
-description: Inkling Chat B used verified self-selection with canonical arithmetic labels with Halo LoRA. The registered primary endpoint covers math
-  and composition on 16 distinct tasks sampled at three seeds. Better parseability accounts for the difference.
-base_commit: db5cca3f2f529557a50dc9c76d116469dfbbdb32
+description: Inkling Chat B used verified self-selection with canonical arithmetic labels with Halo LoRA. The registered
+  primary endpoint covers math and composition on 16 distinct tasks sampled at three seeds. Better parseability
+  accounts for the difference.
+base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 run:
-  command: python freire/reproduce.py train ../assets --output ../fresh
+  command: python freire/reproduce.py eval-pair ../assets --adapter release --output "$(mktemp -d)/paired"
   config: freire/recipe.yaml
   gpus: 1
   hardware: H200
-  minutes: 2.878
+  minutes: 26.04
 result:
   metric: Registered development primary exact accuracy
   unit: fraction
@@ -21,7 +22,10 @@ result:
   seed: 37
   conditions: 16 prompts x seeds 17, 37 and 71. Temperature 0.7, top-p 0.95, max 384 generated tokens. Training
     seed 37, H200.
-  points: []
+  points:
+  - {label: "development primary, 16 prompts x seeds 17/37/71", baseline: 0.9375, value: 0.9583333333333334}
+  - {label: "development all-domain, 40 prompts x seeds 17/37/71", baseline: 0.975, value: 0.9833333333333333}
+  - {label: "reserved panel, 40 prompts x seeds 17/37/71", baseline: 0.9666666666666667, value: 0.9583333333333334}
 optimization:
   category: ''
   dataset: ''
@@ -29,36 +33,50 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: ''
+  checkpoint: "https://huggingface.co/Carangueijo-Labs/freire-ft-inkling-model/tree/dcd6f19a068031d9685a43c9e071d6d500b89506"
   recipe: freire/recipe.yaml
   command: python freire/reproduce.py train ../assets --output ../fresh
-  dataset: ''
+  dataset: "https://huggingface.co/datasets/Carangueijo-Labs/freire-ft-inkling-data"
   dataset_code: freire/owner/phase3/build.py
   generated_with:
   - 'self-hosted: thinkingmachines/Inkling-2-Mini'
-  eval_command: python freire/reproduce.py eval ../assets ${ADAPTER:+--adapter "$ADAPTER"} --output "$(mktemp -d)/answers.jsonl"
-  eval_data: Registered dev suite, phase2 prompts, gold, requests and registration in the dataset
-  post: ''
+  eval_command: python freire/reproduce.py eval ../assets --adapter "${INKLING_ADAPTER:?select original or release}"
+    --output "$(mktemp -d)/answers.jsonl"
+  eval_data: "https://huggingface.co/datasets/Carangueijo-Labs/freire-ft-inkling-data"
+  post: "https://x.com/CarangueijoLabs/status/2132330624966902015"
 partner:
   used: Modal H200 hosted selection, LoRA training, paired scoring and the separate bitwise rebuild of B. Rebuild
     wall time was 172.67 seconds. The two validation sides took 1306.36 seconds in total.
-  url: ''
+  url: "https://huggingface.co/spaces/Carangueijo-Labs/freire"
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - https://huggingface.co/thinkingmachines/Inkling-2-Mini
 - https://github.com/whitecircle/halo
-writeup: ''
+writeup: "https://huggingface.co/spaces/Carangueijo-Labs/freire"
 artifacts:
 - freire/receipt.json
+- freire/evidence/clean-checkout.json
+- freire/evidence/population.json
+- freire/evidence/registered-pilot.json
 agents:
 - name: Codex
   model: GPT-6
-notes: On all development responses 117/120 to 118/120. Reserved primary 47/48 to 48/48, all domains 116/120 to
-  115/120. Owner reproduced the adapter bitwise and validated both scoring sides.
-limitations: One training seed and repeated prompts. Conditional primary accuracy was perfect for parseable outputs
-  on both sides. No inference of reasoning improvement. The held-out all-domain result declined. The packaged dispatcher
-  needs an anonymous GPU check.
+- name: Claude
+  model: Opus
+- name: DeepSeek
+  model: V4.1 Flash
+- name: Gemini
+  model: Antigravity
+notes: H200 clean checkout e7496be7 reproduced both scores with a fresh base cache and hash-verified staged inputs
+  in 1562.41 seconds. Training was separate. Public Hub revisions are recorded by the release filler before the final push.
+limitations: One training seed and repeated prompts. Exact accuracy among parseable primary answers was 100% for
+  both sides. The held-out all-domain result declined. A separate preliminary population continuation regressed
+  and was excluded from candidate selection. Primary endpoints cover 16 distinct prompts. The change tracks parseability.
 extra:
-  model: thinkingmachines/Inkling-2-Mini
+  model: 'thinkingmachines/Inkling-2-Mini'
+  adapter_revision: 'dcd6f19a068031d9685a43c9e071d6d500b89506'
+  dataset_revision: '1a61464eea796d154f84f22cfe46809d2ced9c5a'
+  eval_revision: '1a61464eea796d154f84f22cfe46809d2ced9c5a'
+  model_revision: 'dcd6f19a068031d9685a43c9e071d6d500b89506'

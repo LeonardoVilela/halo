@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "source_revision": "e7496be7f03d6b4a72bf34dc18aac79dacf43526",
+  "source_archive_sha256": "0f21e337c2c60ff99495caa88bdd68db015b36c94dea85c58d5ab3bdbddbf395",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "gpu": "H200",
+  "fresh_base_cache": true,
+  "anonymous_base_model_download": true,
+  "hub_release_files": "Staged inputs verified by SHA-256",
+  "training_executed": false,
+  "training_data_in_input": false,
+  "seeds": [
+    17,
+    37,
+    71
+  ],
+  "sides": {
+    "base": {
+      "primary": {
+        "correct": 45,
+        "n": 48
+      },
+      "overall": {
+        "correct": 117,
+        "n": 120
+      },
+      "primary_correct_by_seed": {
+        "17": 15,
+        "37": 15,
+        "71": 15
+      },
+      "primary_observations_each_seed": 16,
+      "all_observations_each_seed": 40,
+      "score_file_sha256": "9aca50de8933d4dbc414f52cd57f5389f94275b4061e876594a8bd78ea7a9874"
+    },
+    "candidate": {
+      "primary": {
+        "correct": 46,
+        "n": 48
+      },
+      "overall": {
+        "correct": 118,
+        "n": 120
+      },
+      "primary_correct_by_seed": {
+        "17": 16,
+        "37": 16,
+        "71": 14
+      },
+      "primary_observations_each_seed": 16,
+      "all_observations_each_seed": 40,
+      "score_file_sha256": "f4ba2bfeb1173f69567cb3e55068f2449739490afebffa175f961ef43049e00c"
+    }
+  },
+  "wall_seconds": 1562.41,
+  "adapter_sha256": "e557e8005ba9e22ab1b9831cd90db06bd2458ed1e679b539e541dfeaf5490a17",
+  "modal_job_id": "ap-WvSAw1PwlBcVlxui3Apc2D"
+}

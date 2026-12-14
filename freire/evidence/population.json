@@ -1,0 +1,64 @@
+{
+  "scope": "Provisional exchange with saved Qwen and Gemma checkpoints",
+  "canonical_exchange_available_at_cutoff": false,
+  "paired_tasks": 48,
+  "inkling_donor_solutions_to_at_least_one_peer": 33,
+  "inkling_donor_solutions_unique_against_both": 27,
+  "inkling_misses": 13,
+  "verified_peer_complements": {
+    "qwen": 1,
+    "gemma": 8
+  },
+  "training_rows": {
+    "peer": 9,
+    "self": 8,
+    "replay": 3,
+    "total": 20
+  },
+  "harder_development": {
+    "frozen_B": {
+      "n": 24,
+      "correct": 8,
+      "parseable": 24,
+      "blank": 0,
+      "truncated": 0,
+      "forced_final": 23
+    },
+    "continued": {
+      "n": 24,
+      "correct": 3,
+      "parseable": 24,
+      "blank": 0,
+      "truncated": 0,
+      "forced_final": 2
+    },
+    "paired": {
+      "parent_correct": 8,
+      "updated_correct": 3,
+      "newly_correct": 2,
+      "regressed": 7,
+      "net_correct": -5
+    }
+  },
+  "frozen_donor_probe": {
+    "frozen_B": {
+      "n": 16,
+      "paired_both": 16,
+      "verified_inkling": 15,
+      "unique_against_both": 13,
+      "useful_to_either": 14
+    },
+    "continued": {
+      "n": 16,
+      "paired_both": 16,
+      "verified_inkling": 0,
+      "unique_against_both": 0,
+      "useful_to_either": 0
+    },
+    "same_tasks_peers_and_decoding": true
+  },
+  "native_retention_complete": false,
+  "rlvr_consolidation_executed": false,
+  "recipient_learning_measured": false,
+  "candidate": "Frozen B"
+}

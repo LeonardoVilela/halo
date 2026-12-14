@@ -6,7 +6,7 @@
 - Model: thinkingmachines/Inkling-2-Mini
 - Best-use tracks: modal
 - Team lead: @LeonardoVilela
-- Branch of the public fork that holds the final code: ft-inkling (proposed)
+- Branch of the public fork that holds the final code: release/ft-inkling
 
 ## What changed and why
 
@@ -24,10 +24,10 @@ From the checkout root, stage the frozen inputs in ../assets. The owner's H200 r
 python freire/reproduce.py train ../assets --output ../fresh
 ```
 
-For scoring, leave ADAPTER unset for the base or set it to the adapter directory. One invocation covers all three seeds.
+For scoring set INKLING_ADAPTER to original or release. One invocation covers all three seeds.
 
 ```bash
-python freire/reproduce.py eval ../assets ${ADAPTER:+--adapter "$ADAPTER"} --output "$(mktemp -d)/answers.jsonl"
+python freire/reproduce.py eval ../assets --adapter "${INKLING_ADAPTER:?select original or release}" --output "$(mktemp -d)/answers.jsonl"
 ```
 
 ## Platforms used
@@ -43,9 +43,17 @@ Halo base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`.
 
 ## Limits
 
-One training seed and repeated prompts. Conditional primary accuracy was perfect for parseable outputs on both sides. No inference of reasoning improvement. The held-out all-domain result declined. The packaged dispatcher needs an anonymous GPU check.
+One training seed and repeated prompts. Conditional primary accuracy was perfect for parseable outputs on both sides. No inference of reasoning improvement. The held-out all-domain result declined. Public Hub revisions are recorded in the manifest before the final push.
 
 ## Acknowledgment
 
 - Rules read and accepted by: @LeonardoVilela, 2026-12-07
 - Rules read and accepted by: @vit-ramos, 2026-12-12
+
+## Paired evaluation
+
+H200 clean checkout e7496be7 reproduced both scores with a fresh base cache and hash-verified staged inputs in 1562.41 seconds. Training was separate. Public Hub revisions are recorded in the manifest before the final push. Use the pinned evaluation files and adapter. For exact reconstruction of the selected lessons run `python freire/owner/phase3/build.py > train.jsonl`.
+
+```sh
+python freire/reproduce.py eval-pair ../assets --adapter release --output "$(mktemp -d)/paired"
+```
