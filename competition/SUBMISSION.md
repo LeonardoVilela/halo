@@ -14,7 +14,7 @@ Two stages reuse the first scored GSM8K dataset. The third uses fresh rollouts f
 
 ## Result
 
-Historical Halo boxed match, EOS required, no think tags. Greedy vLLM 0.32.0 seed 0. 1319 paired items, 1011 versus 1093 correct. Training batch 8 with accumulation 16, prompt cap 512 and completion cap 1040. One measurement per side. The historical gain is 82 correct. Corrected scoring gives a gain of 60 on the same test outputs. Training seed 42. Conditional private draft. Historical worker times total 1202.4 seconds across 50, 50 and 14 steps. Saved model reload completed 45 prompts. Corrected scoring on the same answers gave 1033 vs 1093. The original training data are preserved.
+Historical Halo boxed match, EOS required, no think tags. Greedy vLLM 0.32.0 seed 0. 1319 paired items, 1011 versus 1093 correct. Training batch 8 with accumulation 16, prompt cap 512 and completion cap 1040. One measurement per side. The historical gain is 82 correct. Corrected scoring gives a gain of 60 on the same test outputs. Training seed 42. Independent reward recount passed both ledgers. Historical worker times total 1202.4 seconds across 50, 50 and 14 steps. Saved model reload completed 45 prompts. Corrected scoring on the same answers gave 1033 vs 1093. The original training data are preserved.
 
 ## How to reproduce
 

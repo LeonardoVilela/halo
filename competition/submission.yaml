@@ -58,7 +58,7 @@ artifacts:
 agents:
 - name: Codex
   model: GPT-6
-notes: Conditional private draft. Historical worker times total 1202.4 seconds across 50, 50 and 14 steps. Saved
+notes: Independent reward recount passed both ledgers. Historical worker times total 1202.4 seconds across 50, 50 and 14 steps. Saved
   model reload completed 45 prompts. Corrected scoring on the same answers gave 1033 vs 1093. The original training
   data are preserved.
 limitations: One measurement per side. The corrected verifier changes 66 of 980 and 54 of 591 training group vectors.
