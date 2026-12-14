@@ -1,0 +1,208 @@
+{
+  "base": {
+    "completion_tokens": 2700141,
+    "generate_seconds": 128.9,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "max_tokens": 2048,
+    "n": 1,
+    "out_sha256": "1e63983405a76dd90ec7d1f3cc056727d6a9348478d932cf64c0ba6be8e101e8",
+    "rows": 4942,
+    "seed": 0,
+    "tasks_sha256": "afa1b97a951f83bbf23daf18187f8a8b0d1a922b4e0e302cc9e73f19edcfe71c",
+    "temperature": 0.0,
+    "vllm": "0.32.0"
+  },
+  "counts": {
+    "base": 1011,
+    "rl2": 1093
+  },
+  "files": {
+    "arm_correct.jsonl": "35d0f64127bba3d3334b1b27406ab2f5945a52c6c1b4b8f1e0cca8beafb02fdc",
+    "arm_rl2.jsonl": "6a0341240105f98aeb546781cd4bef80f6fc2175f66b7a7712a0a1cf40bc7829",
+    "base-test.jsonl": "c786d3d311767c1f3e258a9c028b073b05f9606b90b74deae7790ccd7c033365",
+    "gsm8k_test.jsonl": "14932958de9e47626630b95e7ecc8ba38bd25f504272b9a2685d31932d21b545",
+    "rl2-test.jsonl": "8c293a5daf591dd3e1538e995c67fd7b9a96c4baabc1d2f074bb3d3145c37f51",
+    "rollouts_1024x8.jsonl": "9e5557e0c5a0a0a90e44f7506b29bfc4557e27c7113ba05fcd0deab9315da8c1",
+    "rollouts_rl2.jsonl": "6b02c68f59f07f9b4e15b7b553032f7e659279b73f412e5da63e1626828ef88e"
+  },
+  "historical_parity": {
+    "arm_correct": {
+      "byte_identical": true,
+      "complete": 6510,
+      "completion_tokens": 2820315,
+      "completions": 6510,
+      "correct": 5395,
+      "data_sha256": "35d0f64127bba3d3334b1b27406ab2f5945a52c6c1b4b8f1e0cca8beafb02fdc",
+      "dropped_groups": 44,
+      "dropped_truncated": 1660,
+      "groups": 980,
+      "paid": 5395,
+      "replay_sha256": "35d0f64127bba3d3334b1b27406ab2f5945a52c6c1b4b8f1e0cca8beafb02fdc",
+      "revision": "7525e394",
+      "rollouts_sha256": "9e5557e0c5a0a0a90e44f7506b29bfc4557e27c7113ba05fcd0deab9315da8c1",
+      "source_sha256": "09ffe95f2a4e5b0c3beb1fad3b3dab9fe5363377eb7c093ceaf9a81d22823048",
+      "tied_groups": 560
+    },
+    "arm_rl2": {
+      "byte_identical": true,
+      "complete": 1901,
+      "completion_tokens": 858916,
+      "completions": 1901,
+      "correct": 1748,
+      "data_sha256": "6a0341240105f98aeb546781cd4bef80f6fc2175f66b7a7712a0a1cf40bc7829",
+      "dropped_groups": 433,
+      "dropped_truncated": 2025,
+      "groups": 591,
+      "paid": 1748,
+      "replay_sha256": "6a0341240105f98aeb546781cd4bef80f6fc2175f66b7a7712a0a1cf40bc7829",
+      "revision": "65b43896",
+      "rollouts_sha256": "6b02c68f59f07f9b4e15b7b553032f7e659279b73f412e5da63e1626828ef88e",
+      "source_sha256": "77b63be92fda5d30ff64ccff3d416ffd29323e70de24f1e1dd2b0b1606e8e007",
+      "tied_groups": 478
+    }
+  },
+  "metric": "GSM8K test correct within 2048 generated tokens",
+  "model": "Qwen/Qwen3.5-2B",
+  "reload_smoke": {
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "out_sha256": "896d1ec10ef12636c8ca5a0f9767293291f7d34984e08a499cf7ecf1a320d86d",
+    "rows": 45,
+    "tasks_sha256": "9d4d9b835ce194d2c1c56322cebaa7339ca5182640097e94aa7ac58cb51525ab",
+    "vllm": "0.32.0"
+  },
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "rl2": {
+    "completion_tokens": 3067929,
+    "generate_seconds": 201.3,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "max_tokens": 2048,
+    "n": 1,
+    "out_sha256": "fef7e7641719a99099fda6cd372ef62c4a6e1cb6ab4062729d1430d66953c2cf",
+    "rows": 4942,
+    "seed": 0,
+    "tasks_sha256": "afa1b97a951f83bbf23daf18187f8a8b0d1a922b4e0e302cc9e73f19edcfe71c",
+    "temperature": 0.0,
+    "vllm": "0.32.0"
+  },
+  "rl2_generation": {
+    "completion_tokens": 3032947,
+    "generate_seconds": 166.9,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "max_tokens": 1024,
+    "n": 4,
+    "out_sha256": "6b02c68f59f07f9b4e15b7b553032f7e659279b73f412e5da63e1626828ef88e",
+    "rows": 1024,
+    "seed": 7,
+    "tasks_sha256": "4168b7afc5edf60ce473c5854cb4c87454a98328c886b12735203a7f65819c4f",
+    "temperature": 1.0,
+    "vllm": "0.32.0"
+  },
+  "sensitivity": {
+    "arm_correct": {
+      "added": 110,
+      "changed_vectors": 66,
+      "corrected": 5472,
+      "groups": 980,
+      "new_informative": 426,
+      "old_informative": 420,
+      "original": 5395,
+      "removed": 33,
+      "rows": 6510
+    },
+    "arm_rl2": {
+      "added": 1,
+      "changed_vectors": 54,
+      "corrected": 1694,
+      "groups": 591,
+      "new_informative": 156,
+      "old_informative": 113,
+      "original": 1748,
+      "removed": 55,
+      "rows": 1901
+    },
+    "base_gsm8k_confirm": [
+      802,
+      1000
+    ],
+    "base_gsm8k_test": [
+      1033,
+      1319
+    ],
+    "rl2_gsm8k_confirm": [
+      844,
+      1000
+    ],
+    "rl2_gsm8k_test": [
+      1093,
+      1319
+    ],
+    "scorer_sha256": "172554adbab6b60ec808205b19614c0ebbef72881fdea0526222a13198aa07ce"
+  },
+  "stages": [
+    {
+      "completions": 6510,
+      "dataset_sha256": "35d0f64127bba3d3334b1b27406ab2f5945a52c6c1b4b8f1e0cca8beafb02fdc",
+      "elapsed_seconds": 505.1,
+      "export": "v3-correct-1/checkpoint-50",
+      "git_head": "7525e394e97f1a29cd86239bade17a274b73a8cb",
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+      "max_steps": 50,
+      "parent_sha256": null,
+      "recipe": "v3-correct-1.yaml",
+      "recipe_sha256": "ea5983fec89e5e8dd263351058f4925e3560342370971b90086b443c9ad54b0f",
+      "run_id": "v3-correct-1",
+      "save_steps": 25,
+      "source_archive": "1fd92de13bcd4a1c4f63e750da9b736a3c8f42763106ff8f585fd7dfb3c36c62",
+      "train_seconds": 451.8,
+      "weight_sha256": "db11e0cf566f880151fb44650a5fde159c40b4329a95a55729b77f47a7592c6b"
+    },
+    {
+      "completions": 6510,
+      "dataset_sha256": "35d0f64127bba3d3334b1b27406ab2f5945a52c6c1b4b8f1e0cca8beafb02fdc",
+      "elapsed_seconds": 487.8,
+      "export": "rlvr-rl-1213/checkpoint-50",
+      "git_head": "7af991fb1d7eb1b116b33df148e8182e25e2810e",
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+      "max_steps": 50,
+      "parent_sha256": "db11e0cf566f880151fb44650a5fde159c40b4329a95a55729b77f47a7592c6b",
+      "recipe": "rlvr-rl-1213.yaml",
+      "recipe_sha256": "cd5a76317b03c087ba2ce41e8a9f46e5f01ab13b8d255e56d0253b519e5a012c",
+      "run_id": "rlvr-rl-1213",
+      "save_steps": 25,
+      "source_archive": "1fd92de13bcd4a1c4f63e750da9b736a3c8f42763106ff8f585fd7dfb3c36c62",
+      "train_seconds": 429.3,
+      "weight_sha256": "9bb3353f428416cc6533d2dd9aaff30605328066a941788bc6a7381e87fb45e7"
+    },
+    {
+      "completions": 1901,
+      "dataset_sha256": "6a0341240105f98aeb546781cd4bef80f6fc2175f66b7a7712a0a1cf40bc7829",
+      "elapsed_seconds": 209.5,
+      "export": "rlvr-rl2-1213/checkpoint-14",
+      "git_head": "65b438960a438abaeb448c2d299b5b61f9429879",
+      "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+      "max_steps": 14,
+      "parent_sha256": "9bb3353f428416cc6533d2dd9aaff30605328066a941788bc6a7381e87fb45e7",
+      "recipe": "rlvr-rl2-1213.yaml",
+      "recipe_sha256": "0bf394882a38923e7d7f4ac812768dd567a04164e1e06ec3558009df98a0c79c",
+      "run_id": "rlvr-rl2-1213",
+      "save_steps": 14,
+      "source_archive": "1fd92de13bcd4a1c4f63e750da9b736a3c8f42763106ff8f585fd7dfb3c36c62",
+      "train_seconds": 173.6,
+      "weight_sha256": "e0300ecd9cb1a87bbc16f80ef708c076e5b016a497839969419ac35bbfe4a2cc"
+    }
+  ],
+  "total": 1319,
+  "v3_generation": {
+    "completion_tokens": 4533495,
+    "generate_seconds": 319.0,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "max_tokens": 1024,
+    "n": 8,
+    "out_sha256": "9e5557e0c5a0a0a90e44f7506b29bfc4557e27c7113ba05fcd0deab9315da8c1",
+    "rows": 1024,
+    "seed": 0,
+    "tasks_sha256": "a3a20561922a71f257f5915ea274fca79a62b102311ba0459b5ed166ee22deed",
+    "temperature": 1.0,
+    "vllm": "0.32.0"
+  }
+}

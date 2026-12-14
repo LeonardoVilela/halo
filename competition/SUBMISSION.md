@@ -1,45 +1,53 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-hf
+- Model: Qwen/Qwen3.5-2B
+- Best-use tracks: modal
+- Team lead: @LeonardoVilela
+- Branch of the public fork that holds the final code: ft-hf (proposed)
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Two stages reuse the first scored GSM8K dataset. The third uses fresh rollouts from the second checkpoint. All three use the Halo offline trainer with DAPO loss. The final stage refreshes supervision from an updated policy. The prior checkpoint is also the KL reference at each restart.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Historical Halo boxed match, EOS required, no think tags. Greedy vLLM 0.32.0 seed 0. 1319 paired items, 1011 versus 1093 correct. Training batch 8 with accumulation 16, prompt cap 512 and completion cap 1040. One measurement per side. The historical gain is 82 correct. Corrected scoring gives a gain of 60 on the same test outputs. Training seed 42. Conditional private draft. Historical worker times total 1202.4 seconds across 50, 50 and 14 steps. Saved model reload completed 45 prompts. Corrected scoring on the same answers gave 1033 vs 1093. The original training data are preserved.
 
 ## How to reproduce
 
+On one H100, put only arm_correct.jsonl and arm_rl2.jsonl in ../assets for training. Run from the repository root. Scoring separately requires gsm8k_test.jsonl.
+
 ```bash
-# the one command from run.command in submission.yaml
+python freire/reproduce.py train ../assets --output ../fresh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Use `python freire/reproduce.py audit ../assets` to reconstruct the ledger bytes and regrade archived answers without training. The rebuild action writes scored groups from recorded rollouts. For live scoring use the manifest command with MODEL set to the base or exported model and a fresh OUT for each seed.
+
+The scoring command is
+
+```sh
+python freire/reproduce.py eval ../assets --model "${MODEL:-Qwen/Qwen3.5-2B}" --seed "${SEED:-0}" --output "${OUT:-../score}"
+```
+
+## Platforms used
+
+Modal ran three full-parameter offline GRPO stages on H100, 114 optimizer steps and 1202.4 seconds of combined worker time. Also hosted rollouts, evaluation and checkpoint reload.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Halo base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`.
+
+- https://huggingface.co/Qwen/Qwen3.5-2B
+- https://github.com/whitecircle/halo
+- https://huggingface.co/datasets/openai/gsm8k
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+One measurement per side. The corrected verifier changes 66 of 980 and 54 of 591 training group vectors. The effect on retraining is unknown. The complete portable command still requires clean GPU reproduction. No causal attribution to peer teaching. Historical workers were timed separately. No end-to-end clean runtime measured. The corrected reward is a rescore only.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @LeonardoVilela, 2026-12-07
