@@ -1,0 +1,43 @@
+{
+  "base": 117,
+  "candidate": 118,
+  "epoch": 1.0,
+  "eval_seconds": 1306.36,
+  "files": {
+    "adapter_config.json": "ee34489b3650c9a17b81d231cc5f7ea7a4a356e04f4567e21ee057972dad6ee8",
+    "adapter_model.safetensors": "e557e8005ba9e22ab1b9831cd90db06bd2458ed1e679b539e541dfeaf5490a17",
+    "base.json": "9f58ceb1e3038d40d6fab6c3ce183f4b20fc7079862cdd9c840d680edfc8edde",
+    "candidate.json": "4749a1533e08902c6b6b19e013754adf04d5e1814ce35d4a12f570f4e1ff153f",
+    "phase2/dev-chat-requests.jsonl": "ac82ea7ed420b76c09aa1a6a99e25acfd928c544ca94c791545bf8c5404eb3c2",
+    "phase2/dev-gold.jsonl": "240edb85da107e6edd8c9a42be11f3b1d639ea1daf3741bd37628582584a81b8",
+    "phase2/dev-prompts.jsonl": "de4e8dd1c31c57430b156c2f368f30cf2948ea95bc9015637b830f53f7468a88",
+    "phase2/registration.json": "2e75fce19956a218fcdb3c5869a915ad1345897169c4c5ef67fd3a8c89f42fcf",
+    "train.jsonl": "3e7f9244ca27cf4fdd28ead141ad940a234ced1f326033687f50482a5bb16305",
+    "trainer_state.json": "390260681b7596b701f3d3599223cc208c652b5f5cff1ff3c6b2f0b46ab809d9"
+  },
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "input_tokens": 3122,
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "model_access": "2026-12-13. Pinned model configs and first weight shard responded to anonymous byte-range GET. Apache-2.0 Hub metadata.",
+  "module": "scripts.training.sft",
+  "overrides": [],
+  "owner_revision": "0db32bb1be971186fded1cdd183fc7754f9de2e6",
+  "primary": {
+    "base": 45,
+    "candidate": 46,
+    "total": 48
+  },
+  "recipe_sha256": "d40f684a1ecb457050409a3c0c6385d3148815e0a1af6a6781b53e9ab9cda370",
+  "reload_difference": 0.0,
+  "seeds": [
+    17,
+    37,
+    71
+  ],
+  "steps": 10,
+  "total": 120,
+  "track": "ft-inkling",
+  "train_rows": 20,
+  "visible_supervised_tokens": 435,
+  "wall_seconds": 172.67
+}

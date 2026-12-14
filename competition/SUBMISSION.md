@@ -1,45 +1,51 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-inkling
+- Model: thinkingmachines/Inkling-2-Mini
+- Best-use tracks: modal
+- Team lead: @LeonardoVilela
+- Branch of the public fork that holds the final code: ft-inkling (proposed)
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Inkling Chat B used verified self-training with Halo LoRA. The registered primary endpoint covers math and composition on 16 distinct tasks sampled at three seeds. Better parseability accounts for the difference. B trained for 10 steps on 20 examples with 435 visible supervised tokens. The owner rebuilt the adapter on H200 and matched the SHA-256.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Development primary 45/48 to 46/48. 16 prompts x seeds 17, 37 and 71. Temperature 0.7, top-p 0.95, max 384 generated tokens. Training seed 37, H200. On all development responses 117/120 to 118/120. Reserved primary 47/48 to 48/48, all domains 116/120 to 115/120. Owner reproduced the adapter bitwise and validated both scoring sides.
 
 ## How to reproduce
 
+From the checkout root, stage the frozen inputs in ../assets. The owner's H200 rebuild took 2.878 minutes. The local packaging check uses `python freire/reproduce.py audit ../assets`.
+
 ```bash
-# the one command from run.command in submission.yaml
+python freire/reproduce.py train ../assets --output ../fresh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+For scoring, leave ADAPTER unset for the base or set it to the adapter directory. One invocation covers all three seeds.
+
+```bash
+python freire/reproduce.py eval ../assets ${ADAPTER:+--adapter "$ADAPTER"} --output "$(mktemp -d)/answers.jsonl"
+```
+
+## Platforms used
+
+Modal H200 hosted selection, LoRA training, paired scoring and the separate bitwise rebuild of B. Rebuild wall time was 172.67 seconds. The two validation sides took 1306.36 seconds in total.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Halo base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`.
+
+- https://huggingface.co/thinkingmachines/Inkling-2-Mini
+- https://github.com/whitecircle/halo
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+One training seed and repeated prompts. Conditional primary accuracy was perfect for parseable outputs on both sides. No inference of reasoning improvement. The held-out all-domain result declined. The packaged dispatcher needs an anonymous GPU check.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @LeonardoVilela, 2026-12-07
+- Rules read and accepted by: @vit-ramos, 2026-12-12

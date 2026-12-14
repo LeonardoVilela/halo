@@ -1,0 +1,39 @@
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: <|endoftext|>
+moe_balancing: none
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: .*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear
+dataset:
+- /mnt/halo/phase3/inkling-20261213/arm-B.jsonl
+conversation_field: messages
+assistant_message_template: <|message_model|>
+test_size: null
+dataset_num_proc: 1
+packing: false
+max_length: 512
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 0.0001
+lr_scheduler_type: constant
+warmup_steps: 0
+num_train_epochs: 1
+output_dir: /mnt/halo/phase3/inkling-20261213/train-B/checkpoints
+save_total_limit: 2
+eval_strategy: 'no'
+eval_steps: 500
+logging_steps: 1
+model_revision: 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c
+train_on_completions_only: true
+max_steps: 10
+seed: 37
+data_seed: 37
+save_strategy: steps
+save_steps: 5
+train_sampling_strategy: sequential
+include_num_input_tokens_seen: non_padding
+save_only_model: false
+report_to: none
