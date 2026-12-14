@@ -2,10 +2,11 @@ schema: 1
 track: ft-hf
 partner_tracks:
 - modal
+- openrouter
 title: Qwen 3.5 2B with repeated offline GRPO and fresh rollouts
 description: Two stages reuse the first scored GSM8K dataset. The third uses fresh rollouts from the second checkpoint.
   All three use the Halo offline trainer with DAPO loss.
-base_commit: db5cca3f2f529557a50dc9c76d116469dfbbdb32
+base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 run:
   command: python freire/reproduce.py train ../assets --output ../fresh
   config: freire/v3-correct-1.yaml
@@ -15,13 +16,19 @@ run:
 result:
   metric: GSM8K test accuracy at 2048 generated tokens
   unit: fraction
-  baseline: 0.7664897649734648
-  value: 0.8286580742987112
-  repeats: 1
+  baseline: 0.760929997472833
+  value: 0.8278999241849886
+  repeats: 3
   seed: 42
-  conditions: Historical Halo boxed match, EOS required, no think tags. Greedy vLLM 0.32.0 seed 0. 1319 paired items,
-    1011 versus 1093 correct. Training batch 8 with accumulation 16, prompt cap 512 and completion cap 1040.
-  points: []
+  conditions: Fresh clean three-seed reproduction on H100 with vLLM 0.32.0 (image d52223b8), anonymous base download,
+    1319 frozen GSM8K test items. Mean base 0.760930 (3011/3957) versus RL2 0.827900 (3276/3957), +6.70 pp.
+    Historical seed-0 corrected rescore 1033 versus 1093; original scorer 1011 versus 1093 preserved in the audit.
+    Training batch 8 with accumulation 16, prompt cap 512 and completion cap 1040. Candidate selection consulted
+    the public GSM8K test panel; no train/test overlap.
+  points:
+  - {label: "seed 17, 996 vs 1090 of 1319", baseline: 0.755117513267627, value: 0.8263836239575436}
+  - {label: "seed 37, 1010 vs 1099 of 1319", baseline: 0.7657316148597423, value: 0.8332069749810462}
+  - {label: "seed 71, 1005 vs 1087 of 1319", baseline: 0.7619408642911296, value: 0.824109173616376}
 optimization:
   category: ''
   dataset: ''
@@ -29,10 +36,10 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: ''
+  checkpoint: "https://huggingface.co/Carangueijo-Labs/freire-ft-hf-model/tree/870a348301687e1c1337c59583d94215f2aa2904"
   recipe: freire/v3-correct-1.yaml
   command: python freire/reproduce.py train ../assets --output ../fresh
-  dataset: ''
+  dataset: "https://huggingface.co/datasets/Carangueijo-Labs/freire-ft-hf-data"
   dataset_code: freire/reproduce.py
   generated_with:
   - 'self-hosted: Qwen/Qwen3.5-2B'
@@ -40,30 +47,45 @@ finetune:
   eval_command: python freire/reproduce.py eval ../assets --model "${MODEL:-Qwen/Qwen3.5-2B}" --seed "${SEED:-0}"
     --output "${OUT:-../score}"
   eval_data: Frozen GSM8K test split, gsm8k_test.jsonl
-  post: ''
+  post: "https://x.com/CarangueijoLabs/status/2132330624966902015"
 partner:
   used: Modal ran three full-parameter offline GRPO stages on H100, 114 optimizer steps and 1202.4 seconds of combined
-    worker time. Also hosted rollouts, evaluation and checkpoint reload.
-  url: ''
+    worker time. Also hosted rollouts, evaluation and checkpoint reload. OpenRouter hosted only broader project-level
+    heterogeneous teacher screening and collective oracle coverage. It produced 4,480 screening records across 11
+    then 7 API models on a 560-task panel, including 557/560 collective oracle coverage versus 538/560 for the
+    single best model, an oracle upper bound rather than realized routing, with $11.37 metered across two campaign
+    counters. No OpenRouter-generated data trained or evaluated the Qwen RL2 checkpoint; all Qwen training
+    rollouts and evaluations were self-hosted. Both submitted checkpoints, Qwen RL2 and Inkling B, were trained
+    on self-hosted Modal GPUs.
+  url: "https://huggingface.co/spaces/Carangueijo-Labs/freire"
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - https://huggingface.co/Qwen/Qwen3.5-2B
 - https://github.com/whitecircle/halo
 - https://huggingface.co/datasets/openai/gsm8k
-writeup: ''
+writeup: "https://huggingface.co/spaces/Carangueijo-Labs/freire"
 artifacts:
 - freire/receipt.json
 agents:
 - name: Codex
   model: GPT-6
-notes: Independent reward recount passed both ledgers. Historical worker times total 1202.4 seconds across 50, 50 and 14 steps. Saved
-  model reload completed 45 prompts. Corrected scoring on the same answers gave 1033 vs 1093. The original training
-  data are preserved.
-limitations: One measurement per side. The corrected verifier changes 66 of 980 and 54 of 591 training group vectors.
-  The effect on retraining is unknown. The complete portable command still requires clean GPU reproduction. No causal
-  attribution to peer teaching. Historical workers were timed separately. No end-to-end clean runtime measured.
-  The corrected reward is a rescore only.
+- name: Claude
+  model: Opus
+- name: DeepSeek
+  model: V4.1 Flash
+- name: Gemini
+  model: Antigravity
+notes: Fresh clean 3-seed H100 repeats (seeds 17, 37, 71) paired base and RL2 on 1319 frozen test items, mean +6.70 pp.
+  Historical worker times total 1202.4 seconds across 50, 50 and 14 steps. Saved model reload completed 45 prompts.
+  Corrected scoring on the historical answers gave 1033 vs 1093; the original training data are preserved.
+limitations: Three evaluation seeds from one training run. Candidate selection consulted the public GSM8K test panel
+  (selection optimism, not data leakage; zero train/test overlap). Instruction following fell from 61.2% to 59.1%
+  on IFEval. The corrected verifier changes 66 of 980 and 54 of 591 training group vectors; its effect on retraining
+  is unknown. No causal attribution to peer teaching. Historical workers were timed separately. No end-to-end clean
+  training runtime measured; the three clean evaluation repeats are the primary result. The corrected reward is a rescore only.
 extra:
-  model: Qwen/Qwen3.5-2B
+  model: 'Qwen/Qwen3.5-2B'
+  dataset_revision: 'a3fa7aa52af6686baad887c8ee7580cb1ad26a85'
+  model_revision: '870a348301687e1c1337c59583d94215f2aa2904'

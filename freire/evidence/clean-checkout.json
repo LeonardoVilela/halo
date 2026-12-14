@@ -1,0 +1,18 @@
+{
+  "track": "ft-hf",
+  "kind": "clean-archive-audit",
+  "source_archive": "strike-vault/po-review/rl2/source.tar.gz",
+  "source_sha256": "verified by SHA256SUMS in po-review/rl2",
+  "environment": "fresh temporary HOME, no network, uv --no-project with pyyaml/numpy/safetensors, Python 3.12",
+  "commands": ["freire/reproduce.py audit ../assets", "freire/reproduce.py preview ../assets"],
+  "audit": {
+    "arm_correct.jsonl": {"groups": 980, "completions": 6510, "correct": 5395, "complete": 6510, "paid": 5395, "tied_groups": 560, "completion_tokens": 2820315, "dropped_truncated": 1660, "dropped_groups": 44},
+    "arm_rl2.jsonl": {"groups": 591, "completions": 1901, "correct": 1748, "complete": 1901, "paid": 1748, "tied_groups": 478, "completion_tokens": 858916, "dropped_truncated": 2025, "dropped_groups": 433},
+    "base": 1011,
+    "rl2": 1093
+  },
+  "preview": "three expected offline GRPO commands emitted; no output directory created",
+  "status": "pass",
+  "recorded_at": "2026-12-14T01:20:00-03:00",
+  "note": "Audit/preview only. Three-seed evaluation repeats remain required in state/FT_HF_REPEATS.json before publication."
+}
