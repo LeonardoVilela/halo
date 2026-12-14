@@ -10,7 +10,7 @@
 
 ## What changed and why
 
-Inkling Chat B used verified self-training with Halo LoRA. The registered primary endpoint covers math and composition on 16 distinct tasks sampled at three seeds. Better parseability accounts for the difference. B trained for 10 steps on 20 examples with 435 visible supervised tokens. The owner rebuilt the adapter on H200 and matched the SHA-256.
+Inkling Chat B used verified self-selection with canonical arithmetic labels with Halo LoRA. The registered primary endpoint covers math and composition on 16 distinct tasks sampled at three seeds. Better parseability accounts for the difference. B trained for 10 steps on 20 examples with 435 visible supervised tokens. The owner rebuilt the adapter on H200 and matched the SHA-256.
 
 ## Result
 

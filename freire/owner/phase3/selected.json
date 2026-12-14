@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ov1212_math_096",
+    "family": "ov1212_math_crt_interval_sum",
+    "question": "Encontre a soma de todos os inteiros x no intervalo [1302, 1724] tais que x ≡ 9 (mod 11) e x ≡ 21 (mod 23).\nMostre seu raciocínio passo a passo e forneça a resposta final exata dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_074",
+    "family": "ov1212_math_bounded_compositions",
+    "question": "How many non-negative integer triples (x₁, x₂, x₃) satisfy x₁ + x₂ + x₃ = 23 with 0 ≤ x₁ ≤ 15, 0 ≤ x₂ ≤ 13, and 0 ≤ x₃ ≤ 6?\nShow your reasoning clearly (e.g., via inclusion-exclusion) and put the exact integer answer in \\boxed{...}."
+  },
+  {
+    "id": "ov1212c_mathpt_021",
+    "family": "ov1212c_math_ptbr_lattice_obstacle",
+    "question": "Em uma malha cartesiana, um robô parte da origem (0, 0) e deve chegar ao ponto (7, 6) movendo-se apenas 1 unidade para a direita (+x) ou 1 unidade para cima (+y) em cada passo.\nContudo, a interseção (1, 3) está bloqueada e não pode ser visitada.\nQuantos caminhos distintos existem de (0, 0) até (7, 6) evitando (1, 3)?\nMostre o cálculo passo a passo em português e escreva o número inteiro final dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_048",
+    "family": "ov1212_math_crt_interval_sum",
+    "question": "Encontre a soma de todos os inteiros x no intervalo [2160, 3346] tais que x ≡ 9 (mod 17) e x ≡ 1 (mod 19).\nMostre seu raciocínio passo a passo e forneça a resposta final exata dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_078",
+    "family": "ov1212_math_bounded_compositions",
+    "question": "How many non-negative integer triples (x₁, x₂, x₃) satisfy x₁ + x₂ + x₃ = 25 with 0 ≤ x₁ ≤ 5, 0 ≤ x₂ ≤ 12, and 0 ≤ x₃ ≤ 15?\nShow your reasoning clearly (e.g., via inclusion-exclusion) and put the exact integer answer in \\boxed{...}."
+  },
+  {
+    "id": "ov1212c_mathpt_012",
+    "family": "ov1212c_math_ptbr_lattice_obstacle",
+    "question": "Em uma malha cartesiana, um robô parte da origem (0, 0) e deve chegar ao ponto (5, 7) movendo-se apenas 1 unidade para a direita (+x) ou 1 unidade para cima (+y) em cada passo.\nContudo, a interseção (4, 2) está bloqueada e não pode ser visitada.\nQuantos caminhos distintos existem de (0, 0) até (5, 7) evitando (4, 2)?\nMostre o cálculo passo a passo em português e escreva o número inteiro final dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_024",
+    "family": "ov1212_math_crt_interval_sum",
+    "question": "Encontre a soma de todos os inteiros x no intervalo [704, 1329] tais que x ≡ 4 (mod 13) e x ≡ 3 (mod 23).\nMostre seu raciocínio passo a passo e forneça a resposta final exata dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_038",
+    "family": "ov1212_math_bounded_compositions",
+    "question": "How many non-negative integer triples (x₁, x₂, x₃) satisfy x₁ + x₂ + x₃ = 18 with 0 ≤ x₁ ≤ 7, 0 ≤ x₂ ≤ 9, and 0 ≤ x₃ ≤ 13?\nShow your reasoning clearly (e.g., via inclusion-exclusion) and put the exact integer answer in \\boxed{...}."
+  },
+  {
+    "id": "ov1212c_mathpt_003",
+    "family": "ov1212c_math_ptbr_lattice_obstacle",
+    "question": "Em uma malha cartesiana, um robô parte da origem (0, 0) e deve chegar ao ponto (5, 5) movendo-se apenas 1 unidade para a direita (+x) ou 1 unidade para cima (+y) em cada passo.\nContudo, a interseção (2, 1) está bloqueada e não pode ser visitada.\nQuantos caminhos distintos existem de (0, 0) até (5, 5) evitando (2, 1)?\nMostre o cálculo passo a passo em português e escreva o número inteiro final dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_104",
+    "family": "ov1212_math_crt_interval_sum",
+    "question": "Encontre a soma de todos os inteiros x no intervalo [1072, 2046] tais que x ≡ 2 (mod 11) e x ≡ 9 (mod 23).\nMostre seu raciocínio passo a passo e forneça a resposta final exata dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_070",
+    "family": "ov1212_math_bounded_compositions",
+    "question": "How many non-negative integer triples (x₁, x₂, x₃) satisfy x₁ + x₂ + x₃ = 13 with 0 ≤ x₁ ≤ 12, 0 ≤ x₂ ≤ 6, and 0 ≤ x₃ ≤ 11?\nShow your reasoning clearly (e.g., via inclusion-exclusion) and put the exact integer answer in \\boxed{...}."
+  },
+  {
+    "id": "ov1212c_mathpt_089",
+    "family": "ov1212c_math_ptbr_lattice_obstacle",
+    "question": "Em uma malha cartesiana, um robô parte da origem (0, 0) e deve chegar ao ponto (4, 4) movendo-se apenas 1 unidade para a direita (+x) ou 1 unidade para cima (+y) em cada passo.\nContudo, a interseção (1, 1) está bloqueada e não pode ser visitada.\nQuantos caminhos distintos existem de (0, 0) até (4, 4) evitando (1, 1)?\nMostre o cálculo passo a passo em português e escreva o número inteiro final dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_088",
+    "family": "ov1212_math_crt_interval_sum",
+    "question": "Encontre a soma de todos os inteiros x no intervalo [819, 1840] tais que x ≡ 11 (mod 17) e x ≡ 12 (mod 19).\nMostre seu raciocínio passo a passo e forneça a resposta final exata dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_042",
+    "family": "ov1212_math_bounded_compositions",
+    "question": "How many non-negative integer triples (x₁, x₂, x₃) satisfy x₁ + x₂ + x₃ = 33 with 0 ≤ x₁ ≤ 13, 0 ≤ x₂ ≤ 13, and 0 ≤ x₃ ≤ 13?\nShow your reasoning clearly (e.g., via inclusion-exclusion) and put the exact integer answer in \\boxed{...}."
+  },
+  {
+    "id": "ov1212c_mathpt_079",
+    "family": "ov1212c_math_ptbr_lattice_obstacle",
+    "question": "Em uma malha cartesiana, um robô parte da origem (0, 0) e deve chegar ao ponto (7, 4) movendo-se apenas 1 unidade para a direita (+x) ou 1 unidade para cima (+y) em cada passo.\nContudo, a interseção (1, 2) está bloqueada e não pode ser visitada.\nQuantos caminhos distintos existem de (0, 0) até (7, 4) evitando (1, 2)?\nMostre o cálculo passo a passo em português e escreva o número inteiro final dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_016",
+    "family": "ov1212_math_crt_interval_sum",
+    "question": "Encontre a soma de todos os inteiros x no intervalo [1828, 2902] tais que x ≡ 1 (mod 7) e x ≡ 27 (mod 29).\nMostre seu raciocínio passo a passo e forneça a resposta final exata dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_102",
+    "family": "ov1212_math_bounded_compositions",
+    "question": "How many non-negative integer triples (x₁, x₂, x₃) satisfy x₁ + x₂ + x₃ = 19 with 0 ≤ x₁ ≤ 8, 0 ≤ x₂ ≤ 13, and 0 ≤ x₃ ≤ 10?\nShow your reasoning clearly (e.g., via inclusion-exclusion) and put the exact integer answer in \\boxed{...}."
+  },
+  {
+    "id": "ov1212c_mathpt_067",
+    "family": "ov1212c_math_ptbr_lattice_obstacle",
+    "question": "Em uma malha cartesiana, um robô parte da origem (0, 0) e deve chegar ao ponto (5, 5) movendo-se apenas 1 unidade para a direita (+x) ou 1 unidade para cima (+y) em cada passo.\nContudo, a interseção (1, 2) está bloqueada e não pode ser visitada.\nQuantos caminhos distintos existem de (0, 0) até (5, 5) evitando (1, 2)?\nMostre o cálculo passo a passo em português e escreva o número inteiro final dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_000",
+    "family": "ov1212_math_crt_interval_sum",
+    "question": "Encontre a soma de todos os inteiros x no intervalo [1517, 2051] tais que x ≡ 1 (mod 17) e x ≡ 7 (mod 19).\nMostre seu raciocínio passo a passo e forneça a resposta final exata dentro de \\boxed{...}."
+  },
+  {
+    "id": "ov1212_math_098",
+    "family": "ov1212_math_bounded_compositions",
+    "question": "How many non-negative integer triples (x₁, x₂, x₃) satisfy x₁ + x₂ + x₃ = 20 with 0 ≤ x₁ ≤ 8, 0 ≤ x₂ ≤ 14, and 0 ≤ x₃ ≤ 9?\nShow your reasoning clearly (e.g., via inclusion-exclusion) and put the exact integer answer in \\boxed{...}."
+  }
+]

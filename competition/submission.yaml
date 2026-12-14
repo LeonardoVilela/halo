@@ -3,7 +3,7 @@ track: ft-inkling
 partner_tracks:
 - modal
 title: Inkling Mini Chat arm B
-description: Inkling Chat B used verified self-training with Halo LoRA. The registered primary endpoint covers math
+description: Inkling Chat B used verified self-selection with canonical arithmetic labels with Halo LoRA. The registered primary endpoint covers math
   and composition on 16 distinct tasks sampled at three seeds. Better parseability accounts for the difference.
 base_commit: db5cca3f2f529557a50dc9c76d116469dfbbdb32
 run:
@@ -33,7 +33,7 @@ finetune:
   recipe: freire/recipe.yaml
   command: python freire/reproduce.py train ../assets --output ../fresh
   dataset: ''
-  dataset_code: freire/owner/phase3/freire_data.py
+  dataset_code: freire/owner/phase3/build.py
   generated_with:
   - 'self-hosted: thinkingmachines/Inkling-2-Mini'
   eval_command: python freire/reproduce.py eval ../assets ${ADAPTER:+--adapter "$ADAPTER"} --output "$(mktemp -d)/answers.jsonl"
